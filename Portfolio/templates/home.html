@@ -1,0 +1,349 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfolio — Shihab Ahmed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1724;
+      --card: #0b1220;
+      --accent: #7c3aed;
+      --accent-2: #06b6d4;
+      --muted: rgba(255, 255, 255, 0.07);
+      --glass: rgba(255, 255, 255, 0.03);
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124, 58, 237, 0.12), transparent 6%), radial-gradient(900px 400px at 90% 90%, rgba(6, 182, 212, 0.08), transparent 8%), var(--bg);
+      color: #e6eef8;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+      padding: 40px 24px
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: white;
+      font-size: 18px;
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6)
+    }
+
+    nav a {
+      color: rgba(230, 238, 248, 0.8);
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 600
+    }
+
+    nav a:hover {
+      color: white
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 36px
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.02));
+      border-radius: 16px;
+      padding: 28px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+      border: 1px solid var(--muted)
+    }
+
+    h1 {
+      font-size: 36px;
+      margin: 0 0 8px 0;
+      letter-spacing: -0.6px
+    }
+
+    p.lead {
+      margin: 0 0 18px 0;
+      color: rgba(230, 238, 248, 0.85)
+    }
+
+    .cta {
+      display: flex;
+      gap: 12px
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.18)
+    }
+
+    .ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: rgba(230, 238, 248, 0.9)
+    }
+
+    .profile {
+      padding: 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+      border: 1px solid var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-align: center
+    }
+
+    .avatar-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease
+    }
+
+    .avatar-img:hover {
+      transform: scale(1.05)
+    }
+
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center
+    }
+
+    .badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.03)
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px
+    }
+
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--muted);
+      transition: transform .35s ease, box-shadow .35s ease
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.6)
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: rgba(230, 238, 248, 0.6);
+      font-size: 14px
+    }
+
+    .float-blob {
+      position: absolute;
+      right: 8%;
+      top: 10%;
+      width: 220px;
+      height: 220px;
+      border-radius: 48px;
+      filter: blur(32px);
+      opacity: 0.22;
+      pointer-events: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      animation: blob 11s infinite alternate
+    }
+
+    @keyframes blob {
+      from {
+        transform: translate3d(0, 0, 0) scale(1)
+      }
+
+      to {
+        transform: translate3d(-18px, 12px, 0) scale(1.08)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="float-blob" aria-hidden="true"></div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SA</div>
+        <div>
+          <div style="font-weight:800">Shihab Ahmed</div>
+          <div style="font-size:12px;color:rgba(230,238,248,0.65)">Full‑Stack Developer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'projects' %}">Projects</a>
+        <a href="{% url 'contact' %}">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="hero-card">
+        <h1>Hello — I'm Shihab Ahmed.</h1>
+        <p class="lead">I build beautiful, fast, and scalable web applications. Specializing in Django, Front‑end &
+          Back‑end development, and Python programming.</p>
+        <div class="cta">
+          <a class="btn primary" href="{% static 'assets/resume.pdf' %}" download="Shihab_Ahmed_Resume.pdf">
+            Download Resume
+          </a>
+          <a class="btn ghost" href="#projects">View Projects →</a>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <div
+            style="display:inline-flex;align-items:center;gap:10px;background:var(--glass);padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.03)">
+            <span style="font-weight:700">Available for freelance</span>
+          </div>
+          <div style="color:rgba(230,238,248,0.75);font-size:14px">• Dhaka, Bangladesh</div>
+        </div>
+      </section>
+
+      <aside class="profile">
+        <img class="avatar-img" src="{% static 'img/img.jpg' %}" alt="Shihab Ahmed">
+        <div style="font-weight:800">Shihab Ahmed</div>
+        <div style="font-size:14px;color:rgba(230,238,248,0.75)">Django | Front‑end | Back‑end | Python</div>
+        <div class="skill-badges">
+          <div class="badge">HTML</div>
+          <div class="badge">CSS</div>
+          <div class="badge">JavaScript</div>
+          <div class="badge">Django</div>
+          <div class="badge">Python</div>
+        </div>
+      </aside>
+    </main>
+
+    <section id="projects">
+      <div class="section-title">
+        <h2 style="margin:0">Selected Projects</h2>
+        <div style="color:rgba(230,238,248,0.7)">3 projects</div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Portfolio Website</h3>
+          <p>A responsive personal portfolio with animations and clean design.</p>
+        </article>
+        <article class="card">
+          <h3>E‑commerce Platform</h3>
+          <p>A full‑stack Django e‑commerce app with secure payments and admin dashboard.</p>
+        </article>
+        <article class="card">
+          <h3>Blog CMS</h3>
+          <p>A custom blog platform with markdown support and user authentication.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:28px">
+      <div class="section-title">
+        <h2 style="margin:0">About</h2>
+        <div style="color:rgba(230,238,248,0.7)">Quick bio</div>
+      </div>
+      <div class="hero-card" style="padding:20px">
+        <p style="margin:0;color:rgba(230,238,248,0.78)">I'm a passionate full‑stack developer with expertise in Django,
+          Python, and modern front‑end frameworks. I focus on writing clean, maintainable code and delivering
+          high‑quality solutions.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:28px">
+      <div class="section-title">
+        <h2 style="margin:0">Contact</h2>
+        <div style="color:rgba(230,238,248,0.7)">Let's build something</div>
+      </div>
+      <div class="hero-card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <strong>Email</strong>
+          <div style="margin-top:6px;color:rgba(230,238,248,0.8)">shihabthebrowncrow@gmail.com</div>
+        </div>
+        <div style="flex:1;min-width:220px">
+          <strong>Social</strong>
+          <div style="margin-top:6px;color:rgba(230,238,248,0.8)">No LinkedIn / No Twitter / Only GitHub</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="yr"></span> Shihab Ahmed — Built with ❤️ & HTML + CSS + Django
+    </footer>
+  </div>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+
+</html>
