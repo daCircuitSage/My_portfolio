@@ -1,76 +1,194 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>About — Shihab Ahmed</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--accent-2:#06b6d4;--muted:rgba(255,255,255,0.07);--glass:rgba(255,255,255,0.03);color-scheme:dark}
-    *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:radial-gradient(1200px 600px at 10% 10%,rgba(124,58,237,0.12),transparent 6%),radial-gradient(900px 400px at 90% 90%,rgba(6,182,212,0.08),transparent 8%),var(--bg);color:#e6eef8;line-height:1.6;padding:40px 24px}
-    .container{max-width:900px;margin:0 auto}
-    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
-    .brand{display:flex;gap:12px;align-items:center}
-    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:18px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
-    nav a{color:rgba(230,238,248,0.8);text-decoration:none;margin-left:18px;font-weight:600}nav a:hover{color:white}
-    h1{font-size:36px;margin:0 0 12px 0;letter-spacing:-0.6px}
-    .hero-card{background:linear-gradient(180deg,transparent,rgba(255,255,255,0.02));border-radius:16px;padding:28px;backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid var(--muted);margin-bottom:24px}
-    .section{margin-top:28px}
-    footer{margin-top:40px;text-align:center;color:rgba(230,238,248,0.6);font-size:14px}
-    .float-blob{position:absolute;right:8%;top:10%;width:220px;height:220px;border-radius:48px;filter:blur(32px);opacity:0.22;pointer-events:none;background:linear-gradient(135deg,var(--accent),var(--accent-2));animation:blob 11s infinite alternate}
-    @keyframes blob{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-18px,12px,0) scale(1.08)}}
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — Shihab Ahmed</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d111c;
+            --accent: #ff7e5f; /* A new, vibrant orange accent */
+            --accent-2: #feb47b; /* Lighter accent */
+            --card: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            color-scheme: dark;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: #e2e8f0;
+            line-height: 1.7;
+            background-image: radial-gradient(at 10% 10%, rgba(255, 126, 95, 0.15), transparent),
+                              radial-gradient(at 90% 90%, rgba(254, 180, 123, 0.1), transparent);
+        }
+
+        /* Custom styles for the geometric animation canvas */
+        #geometric-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
 </head>
-<body>
-  <div class="float-blob" aria-hidden="true"></div>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="logo">SA</div>
-        <div>
-          <div style="font-weight:800">Shihab Ahmed</div>
-          <div style="font-size:12px;color:rgba(230,238,248,0.65)">Full‑Stack Developer</div>
-        </div>
-      </div>
-      <nav>
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'about' %}" style="color:white">About</a>
-        <a href="{% url 'projects' %}">Projects</a>
-        <a href="{% url 'contact' %}">Contact</a>
-      </nav>
-    </header>
+<body class="min-h-screen p-6 md:p-12">
+    <!-- Background animation canvas -->
+    <canvas id="geometric-canvas"></canvas>
 
-    <main>
-      <section class="hero-card">
-        <h1>About Me</h1>
-        <p>Hi, I'm <strong>Shihab Ahmed</strong>, a passionate Full‑Stack Developer based in <strong>Dhaka, Bangladesh</strong>. I love building scalable and user‑friendly web applications using modern tools and frameworks like Django, React, and Python.</p>
-      </section>
+    <div class="container mx-auto max-w-4xl relative z-10">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-center mb-10 md:mb-16">
+            <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-400 to-amber-600 flex items-center justify-center font-extrabold text-xl text-white shadow-lg">SA</div>
+                <div>
+                    <div class="font-extrabold text-xl text-white">Shihab Ahmed</div>
+                    <div class="text-sm text-gray-400">Full‑Stack Developer</div>
+                </div>
+            </div>
+            <nav class="flex space-x-4 md:space-x-6">
+                <a href="{% url 'home' %}" class="text-gray-400 font-semibold hover:text-white transition-colors duration-200">Home</a>
+                <a href="{% url 'about' %}" class="text-white font-semibold underline underline-offset-4 decoration-2 decoration-orange-400">About</a>
+                <a href="{% url 'projects' %}" class="text-gray-400 font-semibold hover:text-white transition-colors duration-200">Projects</a>
+                <a href="{% url 'contact' %}" class="text-gray-400 font-semibold hover:text-white transition-colors duration-200">Contact</a>
+            </nav>
+        </header>
 
-      <section class="hero-card">
-        <h2>My Journey</h2>
-        <p>I started my coding journey with HTML, CSS, and JavaScript, and quickly moved on to Python and Django. Over time, I developed strong skills in front‑end and back‑end development, database management, and API integrations. I enjoy solving problems and delivering elegant, maintainable solutions.</p>
-      </section>
+        <!-- Main Content Grid -->
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- About Me Card -->
+            <section class="bg-[var(--card)] p-6 rounded-2xl backdrop-blur-sm border border-[var(--border)] shadow-xl transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-2xl">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-600 mb-2">About Me</h1>
+                <p>Hi, I'm <strong>Shihab Ahmed</strong>, a passionate Full‑Stack Developer based in <strong>Dhaka, Bangladesh</strong>. I love building scalable and user‑friendly web applications using modern tools and frameworks like Django, React, and Python.</p>
+            </section>
 
-      <section class="hero-card">
-        <h2>Skills & Tools</h2>
-        <ul style="margin:0;padding-left:20px;color:rgba(230,238,248,0.85)">
-          <li>Front‑end: HTML, CSS, JavaScript, React</li>
-          <li>Back‑end: Django, Python</li>
-          <li>Database: SQLite, PostgreSQL</li>
-          <li>Version Control: Git & GitHub</li>
-        </ul>
-      </section>
+            <!-- My Journey Card -->
+            <section class="bg-[var(--card)] p-6 rounded-2xl backdrop-blur-sm border border-[var(--border)] shadow-xl transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-2xl">
+                <h2 class="text-2xl font-bold mb-2">My Journey</h2>
+                <p>I started my coding journey with HTML, CSS, and JavaScript, and quickly moved on to Python and Django. Over time, I developed strong skills in front‑end and back‑end development, database management, and API integrations. I enjoy solving problems and delivering elegant, maintainable solutions.</p>
+            </section>
 
-      <section class="hero-card">
-        <h2>Interests</h2>
-        <p>When I'm not coding, I enjoy reading about technology trends, exploring AI tools, and working on fun personal projects. I also like sharing my knowledge with others through tutorials and discussions.</p>
-      </section>
-    </main>
+            <!-- Skills & Tools Card -->
+            <section class="bg-[var(--card)] p-6 rounded-2xl backdrop-blur-sm border border-[var(--border)] shadow-xl md:col-span-2 transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-2xl">
+                <h2 class="text-2xl font-bold mb-2">Skills & Tools</h2>
+                <div class="flex flex-wrap gap-2 text-sm text-gray-300 mt-4">
+                    <span class="bg-gray-800 rounded-full px-4 py-1 border border-gray-700">HTML</span>
+                    <span class="bg-gray-800 rounded-full px-4 py-1 border border-gray-700">CSS</span>
+                    <span class="bg-gray-800 rounded-full px-4 py-1 border border-gray-700">JavaScript</span>
+                    <span class="bg-gray-800 rounded-full px-4 py-1 border border-gray-700">React</span>
+                    <span class="bg-gray-800 rounded-full px-4 py-1 border border-gray-700">Django</span>
+                    <span class="bg-gray-800 rounded-full px-4 py-1 border border-gray-700">Python</span>
+                    <span class="bg-gray-800 rounded-full px-4 py-1 border border-gray-700">SQLite</span>
+                    <span class="bg-gray-800 rounded-full px-4 py-1 border border-gray-700">PostgreSQL</span>
+                    <span class="bg-gray-800 rounded-full px-4 py-1 border border-gray-700">Git & GitHub</span>
+                </div>
+            </section>
 
-    <footer>
-      © <span id="yr"></span> Shihab Ahmed — Built with ❤️ & HTML + CSS + Django
-    </footer>
-  </div>
-  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+            <!-- Interests Card -->
+            <section class="bg-[var(--card)] p-6 rounded-2xl backdrop-blur-sm border border-[var(--border)] shadow-xl md:col-span-2 transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-2xl">
+                <h2 class="text-2xl font-bold mb-2">Interests</h2>
+                <p>When I'm not coding, I enjoy reading about technology trends, exploring AI tools, and working on fun personal projects. I also like sharing my knowledge with others through tutorials and discussions.</p>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-400 text-sm">
+            © <span id="yr"></span> Shihab Ahmed — Built with ❤️ & HTML + CSS + Django
+        </footer>
+    </div>
+
+    <!-- JavaScript for dynamic year and geometric animation -->
+    <script>
+        document.getElementById('yr').textContent = new Date().getFullYear();
+
+        (function() {
+            const canvas = document.getElementById('geometric-canvas');
+            const ctx = canvas.getContext('2d');
+            let shapes = [];
+            const shapeCount = 30;
+
+            // Class to define each geometric shape
+            class Shape {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.4;
+                    this.vy = (Math.random() - 0.5) * 0.4;
+                    this.type = Math.random();
+                    this.size = Math.random() * 20 + 5;
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x > canvas.width || this.x < 0) this.vx *= -1;
+                    if (this.y > canvas.height || this.y < 0) this.vy *= -1;
+                }
+
+                draw() {
+                    ctx.fillStyle = `rgba(255, 255, 255, 0.1)`;
+                    ctx.strokeStyle = `rgba(255, 255, 255, 0.2)`;
+                    ctx.lineWidth = 1;
+
+                    if (this.type < 0.3) {
+                        // Draw a circle
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                    } else if (this.type < 0.6) {
+                        // Draw a square
+                        ctx.beginPath();
+                        ctx.rect(this.x, this.y, this.size, this.size);
+                        ctx.fill();
+                        ctx.stroke();
+                    } else {
+                        // Draw a triangle
+                        ctx.beginPath();
+                        ctx.moveTo(this.x, this.y);
+                        ctx.lineTo(this.x + this.size, this.y + this.size * Math.sqrt(3) / 2);
+                        ctx.lineTo(this.x - this.size, this.y + this.size * Math.sqrt(3) / 2);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            function init() {
+                resizeCanvas();
+                shapes = [];
+                for (let i = 0; i < shapeCount; i++) {
+                    shapes.push(new Shape());
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                shapes.forEach(shape => {
+                    shape.update();
+                    shape.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+
+            init();
+            animate();
+        })();
+    </script>
 </body>
 </html>
